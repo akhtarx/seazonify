@@ -1,0 +1,219 @@
+const holidayPromoBannerEffect = {
+name: "Holiday Promo Banner",
+description: "Festive announcement bar with animated holiday shimmer, coupon copy button, CTA, and header-safe push.",
+author: "Md Mim Akhtar",
+type: "combo",
+icon: "🏷️",
+thumbnail: "https://cdn.jsdelivr.net/gh/akhtarx/seazonify@main/assets/effects/combo/thumbnails/holiday-promo-banner.webp",
+license: "https://seazonify.com/license",
+version: "1.0.0",
+created: "2026-12-18",
+category: "campaign",
+tags: ["campaign", "banner", "promo", "coupon", "holiday", "festive"],
+schema: [
+{ key: "text", label: "Headline", type: "text", group: "Content", default: "✨ Holiday Special — Enjoy 20% Off Sitewide!" },
+{ key: "coupon", label: "Coupon Code", type: "text", group: "Content", default: "SEASON20", placeholder: "Optional" },
+{ key: "ctaText", label: "Button Text", type: "text", group: "Content", default: "Shop Now" },
+{ key: "ctaUrl", label: "Button Link", type: "url", group: "Content", default: "#pricing" },
+{ key: "bgColor", label: "Background Color", type: "color", group: "Colors & Typography", default: "#0f172a" },
+{ key: "textColor", label: "Text Color", type: "color", group: "Colors & Typography", default: "#f8fafc" },
+{ key: "accentColor", label: "Accent / Button Color", type: "color", group: "Colors & Typography", default: "#7c3aed" },
+{
+key: "fontFamily",
+label: "Font Family",
+type: "select",
+group: "Colors & Typography",
+options: [
+{ label: "Inter (Clean Sans)", value: "'Inter', system-ui, sans-serif" },
+{ label: "Plus Jakarta Sans", value: "'Plus Jakarta Sans', system-ui, sans-serif" },
+{ label: "Editorial Serif", value: "Georgia, 'Times New Roman', serif" },
+{ label: "Monospace", value: "ui-monospace, SFMono-Regular, monospace" },
+],
+default: "'Inter', system-ui, sans-serif",
+},
+{ key: "fontSize", label: "Font Size", type: "range", group: "Colors & Typography", min: 11, max: 18, step: 1, unit: "px", default: 13 },
+{ key: "pushPage", label: "Push site down (leave gap above header)", type: "toggle", group: "Layout & Spacing", default: true },
+{ key: "pageGap", label: "Extra Gap Below Banner", type: "range", group: "Layout & Spacing", min: 0, max: 32, step: 2, unit: "px", default: 0 },
+{ key: "showClose", label: "Allow Visitors to Dismiss", type: "toggle", group: "Layout & Spacing", default: true },
+{
+key: "dismissCooldown",
+label: "Re-show After Dismiss",
+type: "select",
+group: "Layout & Spacing",
+options: [
+{ label: "This page only (re-show on reload)", value: "0" },
+{ label: "Current browser session", value: "session" },
+{ label: "24 hours", value: "24h" },
+{ label: "7 days", value: "7d" },
+{ label: "Never show again", value: "never" },
+],
+default: "24h",
+},
+{ key: "paddingY", label: "Bar Vertical Padding", type: "range", group: "Layout & Spacing", min: 4, max: 24, step: 1, unit: "px", default: 10 },
+{ key: "paddingX", label: "Bar Horizontal Padding", type: "range", group: "Layout & Spacing", min: 8, max: 48, step: 2, unit: "px", default: 16 },
+{ key: "gap", label: "Element Gap", type: "range", group: "Layout & Spacing", min: 4, max: 24, step: 1, unit: "px", default: 10 },
+{ key: "marginTop", label: "Top Offset Margin", type: "range", group: "Layout & Spacing", min: 0, max: 24, step: 1, unit: "px", default: 0 },
+{ key: "buttonRadius", label: "Button Corner Radius", type: "range", group: "Layout & Spacing", min: 0, max: 24, step: 1, unit: "px", default: 8 },
+],
+defaultConfig: {
+text: "✨ Holiday Special — Enjoy 20% Off Sitewide!",
+coupon: "SEASON20",
+ctaText: "Shop Now",
+ctaUrl: "#pricing",
+bgColor: "#0f172a",
+textColor: "#f8fafc",
+accentColor: "#7c3aed",
+fontFamily: "'Inter', system-ui, sans-serif",
+fontSize: 13,
+pushPage: true,
+pageGap: 0,
+showClose: true,
+dismissCooldown: "24h",
+paddingY: 10,
+paddingX: 16,
+gap: 10,
+marginTop: 0,
+buttonRadius: 8,
+},
+css: `.szfy-promo-bar{position:fixed;top:0;left:0;right:0;z-index:2147483640;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,0.14);line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,0.28);box-sizing:border-box;overflow:hidden;}.szfy-promo-bar::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.08) 50%,transparent 100%);transform:translateX(-100%);animation:szfy-promo-shimmer 5s ease-in-out infinite;pointer-events:none;}.szfy-promo-bar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--szfy-accent,#7c3aed);opacity:0.85;pointer-events:none;}@keyframes szfy-promo-shimmer{0%,55%{transform:translateX(-100%);}100%{transform:translateX(100%);}}.szfy-promo-text{position:relative;z-index:1;font-weight:500;}.szfy-promo-coupon{position:relative;z-index:1;padding:3px 9px;border-radius:6px;border:1px dashed rgba(255,255,255,0.38);background:rgba(255,255,255,0.1);font-family:monospace;font-weight:700;color:inherit;cursor:pointer;transition:transform 0.15s ease,background 0.15s ease;}.szfy-promo-coupon:hover{transform:translateY(-1px);background:rgba(255,255,255,0.16);}.szfy-promo-cta{position:relative;z-index:1;padding:5px 13px;color:#ffffff;font-weight:600;text-decoration:none;font-size:0.92em;box-shadow:0 2px 10px rgba(0,0,0,0.25);transition:filter 0.15s ease,transform 0.15s ease;}.szfy-promo-cta:hover{filter:brightness(1.1);transform:translateY(-1px);}.szfy-promo-close{position:absolute;z-index:2;right:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:inherit;opacity:0.7;font-size:18px;cursor:pointer;line-height:1;}.szfy-promo-close:hover{opacity:1;}`,
+html: `<div class="szfy-promo-bar" id="szfy-promo-bar"><span class="szfy-promo-text" id="szfy-promo-text"></span><button type="button" class="szfy-promo-coupon" id="szfy-promo-coupon" data-szfy-track="copy" style="display:none"></button><a class="szfy-promo-cta" id="szfy-promo-cta" data-szfy-track="click" style="display:none"></a><button type="button" class="szfy-promo-close" id="szfy-promo-close" data-szfy-track="dismiss" data-szfy-label="Close Banner" aria-label="Close banner">&times;</button></div>`,
+js: `(function () {
+const defaults = {
+text: "✨ Holiday Special — Enjoy 20% Off Sitewide!",
+coupon: "SEASON20",
+ctaText: "Shop Now",
+ctaUrl: "#pricing",
+bgColor: "#0f172a",
+textColor: "#f8fafc",
+accentColor: "#7c3aed",
+fontFamily: "'Inter', system-ui, sans-serif",
+fontSize: 13,
+pushPage: true,
+pageGap: 0,
+showClose: true,
+dismissCooldown: "24h",
+paddingY: 10,
+paddingX: 16,
+gap: 10,
+marginTop: 0,
+buttonRadius: 8
+};
+const userCfg = (window.SeazonifyController && typeof window.SeazonifyController.getComboConfig === 'function')
+? window.SeazonifyController.getComboConfig()
+: {};
+const cfg = Object.assign({}, defaults, userCfg);
+const bar = document.getElementById('szfy-promo-bar');
+const textEl = document.getElementById('szfy-promo-text');
+const couponEl = document.getElementById('szfy-promo-coupon');
+const ctaEl = document.getElementById('szfy-promo-cta');
+const closeEl = document.getElementById('szfy-promo-close');
+if (!bar || !textEl) return;
+const accent = cfg.accentColor || defaults.accentColor;
+bar.style.setProperty('--szfy-accent', accent);
+bar.style.background = cfg.bgColor || defaults.bgColor;
+bar.style.color = cfg.textColor || defaults.textColor;
+bar.style.fontFamily = cfg.fontFamily || defaults.fontFamily;
+bar.style.fontSize = (Number(cfg.fontSize) || defaults.fontSize) + 'px';
+bar.style.gap = (Number(cfg.gap) >= 0 ? Number(cfg.gap) : defaults.gap) + 'px';
+bar.style.top = (Number(cfg.marginTop) >= 0 ? Number(cfg.marginTop) : 0) + 'px';
+const padY = Number(cfg.paddingY) >= 0 ? Number(cfg.paddingY) : defaults.paddingY;
+const padX = Number(cfg.paddingX) >= 0 ? Number(cfg.paddingX) : defaults.paddingX;
+bar.style.padding = padY + 'px ' + Math.max(padX, 36) + 'px ' + padY + 'px ' + padX + 'px';
+textEl.textContent = cfg.text || '';
+if (cfg.coupon && couponEl) {
+couponEl.style.display = '';
+couponEl.textContent = cfg.coupon;
+couponEl.setAttribute('data-szfy-label', cfg.coupon);
+couponEl.onclick = function () {
+try { navigator.clipboard.writeText(cfg.coupon); } catch {}
+const old = couponEl.textContent;
+couponEl.textContent = 'Copied!';
+setTimeout(function () { couponEl.textContent = old; }, 1500);
+};
+}
+if (cfg.ctaText && cfg.ctaUrl && ctaEl) {
+ctaEl.style.display = '';
+ctaEl.textContent = cfg.ctaText;
+ctaEl.setAttribute('data-szfy-label', cfg.ctaText);
+ctaEl.href = cfg.ctaUrl;
+ctaEl.style.background = accent;
+ctaEl.style.borderRadius = (Number(cfg.buttonRadius) >= 0 ? Number(cfg.buttonRadius) : defaults.buttonRadius) + 'px';
+}
+const prevBodyPaddingTop = document.body.style.paddingTop;
+const shiftedTopNodes = new Map();
+const postPreviewGap = function (gapPx) {
+try {
+if (window.parent && window.parent !== window) {
+window.parent.postMessage({ seazonifyComboGap: gapPx }, '*');
+}
+} catch {}
+};
+const restorePageGap = function () {
+document.body.style.paddingTop = prevBodyPaddingTop;
+shiftedTopNodes.forEach(function (prevTop, el) {
+if (el && el.style) el.style.top = prevTop;
+});
+shiftedTopNodes.clear();
+postPreviewGap(0);
+};
+const syncBodyGap = function () {
+if (cfg.pushPage !== false && bar.parentNode) {
+const extraGap = Number(cfg.pageGap) >= 0 ? Number(cfg.pageGap) : defaults.pageGap;
+const totalGap = bar.offsetHeight + (Number(cfg.marginTop) || 0) + extraGap;
+document.body.style.paddingTop = totalGap + 'px';
+postPreviewGap(totalGap);
+try {
+const headerCandidates = document.querySelectorAll('header, nav, [data-sticky], .sticky, .fixed');
+for (let i = 0; i < headerCandidates.length; i++) {
+const el = headerCandidates[i];
+if (!el || el === bar || bar.contains(el) || el.id === 'szfy-combo') continue;
+const cs = window.getComputedStyle(el);
+if (cs.position === 'fixed' || cs.position === 'sticky') {
+if (!shiftedTopNodes.has(el)) {
+const topVal = parseFloat(cs.top);
+if (!Number.isNaN(topVal) && topVal <= 8) {
+shiftedTopNodes.set(el, el.style.top);
+el.style.top = (topVal + totalGap) + 'px';
+}
+} else {
+const prevTopVal = parseFloat(shiftedTopNodes.get(el) || '0') || 0;
+el.style.top = (prevTopVal + totalGap) + 'px';
+}
+}
+}
+} catch {}
+}
+};
+if (cfg.pushPage !== false) {
+syncBodyGap();
+requestAnimationFrame(syncBodyGap);
+window.addEventListener('resize', syncBodyGap);
+} else {
+postPreviewGap(0);
+}
+const cleanup = function () {
+window.removeEventListener('resize', syncBodyGap);
+restorePageGap();
+if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+};
+if (closeEl) {
+if (cfg.showClose === false) {
+closeEl.style.display = 'none';
+} else {
+closeEl.onclick = function () {
+cleanup();
+if (window.SeazonifyController && typeof window.SeazonifyController.dismissComboEffect === 'function') {
+window.SeazonifyController.dismissComboEffect(cfg.dismissCooldown);
+}
+};
+}
+}
+window.szfyComboCleanup = cleanup;
+})();`,
+};
+if (typeof window !== 'undefined' && window.SeazonifyController && typeof window.SeazonifyController.injectComboEffect === 'function') {
+window.SeazonifyController.injectComboEffect(holidayPromoBannerEffect);
+}
+if (typeof module !== 'undefined' && module.exports) {
+module.exports = holidayPromoBannerEffect;
+}
